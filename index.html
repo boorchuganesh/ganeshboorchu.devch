@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ganesh Boorchu — Full Stack Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A1220;
+    --grid-line:#152036;
+    --grid-line-major:#1C2B48;
+    --surface:#0F1A2C;
+    --surface-2:#132239;
+    --line:#233754;
+    --line-bright:#33507A;
+    --text:#E7ECF5;
+    --text-dim:#8FA0BC;
+    --text-faint:#4C5E7D;
+    --amber:#FF9142;
+    --amber-dim:#B8672D;
+    --cyan:#5EEAD4;
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      repeating-linear-gradient(0deg, var(--grid-line) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(90deg, var(--grid-line) 0 1px, transparent 1px 40px),
+      repeating-linear-gradient(0deg, var(--grid-line-major) 0 1px, transparent 1px 200px),
+      repeating-linear-gradient(90deg, var(--grid-line-major) 0 1px, transparent 1px 200px),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--amber);color:#0A1220;}
+  a{color:inherit;text-decoration:none;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;transition-duration:0.01ms !important;}
+  }
+
+  .wrap{max-width:1100px;margin:0 auto;padding:0 32px;position:relative;}
+  @media (max-width:640px){.wrap{padding:0 20px;}}
+
+  /* corner registration marks — blueprint sheet style */
+  .frame{position:relative;}
+  .frame::before,.frame::after{
+    content:"";position:absolute;width:12px;height:12px;
+    border-color:var(--cyan);border-style:solid;opacity:.55;pointer-events:none;
+  }
+  .frame::before{top:-1px;left:-1px;border-width:2px 0 0 2px;}
+  .frame::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,18,32,0.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;}
+  .nav-brand{font-family:var(--font-mono);font-size:12.5px;color:var(--text-dim);display:flex;gap:9px;align-items:center;}
+  .nav-brand b{color:var(--amber);font-weight:600;}
+  .nav-links{display:flex;gap:26px;font-size:12.5px;color:var(--text-dim);font-family:var(--font-mono);}
+  .nav-links a{position:relative;}
+  .nav-links a::before{content:"·";color:var(--amber);margin-right:6px;opacity:0;transition:opacity .15s;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-links a:hover::before{opacity:1;}
+  @media (max-width:720px){.nav-links{display:none;}}
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:70px 0 40px;}
+  .sheet-tag{
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--font-mono);font-size:11px;color:var(--text-faint);
+    letter-spacing:.05em;margin-bottom:46px;padding-bottom:12px;border-bottom:1px dashed var(--line);
+  }
+  .sheet-tag span.hl{color:var(--cyan);}
+
+  .hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center;}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+
+  .terminal-line{
+    font-family:var(--font-mono);font-size:13px;color:var(--cyan);margin-bottom:22px;
+    min-height:18px;
+  }
+  .terminal-line .caret{display:inline-block;width:7px;height:14px;background:var(--cyan);margin-left:2px;vertical-align:middle;animation:blink 1s steps(1) infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  .eyebrow{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:0.08em;
+    color:var(--amber);text-transform:uppercase;margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--amber);}
+  h1{
+    font-family:var(--font-display);font-weight:700;
+    font-size:clamp(36px,5vw,58px);line-height:1.06;letter-spacing:-0.02em;
+  }
+  h1 em{font-style:normal;color:var(--text-dim);}
+  .hero-sub{margin-top:22px;font-size:16px;color:var(--text-dim);max-width:520px;}
+  .hero-links{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;}
+  .pill{
+    font-family:var(--font-mono);font-size:12px;
+    border:1px solid var(--line);border-radius:3px;
+    padding:9px 14px;color:var(--text-dim);
+    display:flex;align-items:center;gap:8px;
+    transition:border-color .2s, color .2s, background .2s;
+  }
+  .pill:hover{border-color:var(--amber);color:var(--amber);background:rgba(255,145,66,0.06);}
+
+  .photo-block{display:flex;align-items:center;gap:16px;margin-bottom:26px;}
+  .photo-frame{width:100px;height:100px;flex-shrink:0;position:relative;overflow:hidden;border:1px solid var(--line-bright);}
+  .photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center 15%;filter:grayscale(12%) contrast(1.04);display:block;}
+  .photo-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg, rgba(94,234,212,0.10), rgba(255,145,66,0.10));mix-blend-mode:overlay;pointer-events:none;}
+  .photo-meta{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);line-height:1.7;}
+  .photo-meta .id-line{color:var(--cyan);}
+
+  /* ---------- SCHEMA DIAGRAM (signature) ---------- */
+  .schema-wrap{position:relative;}
+  .schema-caption{
+    font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint);
+    text-align:right;margin-top:8px;
+  }
+  svg.schema{width:100%;height:auto;overflow:visible;}
+  .edge{stroke:var(--line-bright);stroke-width:1.4;fill:none;stroke-dasharray:6 4;}
+  .node-rect{fill:var(--surface-2);stroke:var(--line-bright);stroke-width:1.2;}
+  .node-label{font-family:var(--font-mono);font-size:11px;fill:var(--text);}
+  .node-sub{font-family:var(--font-mono);font-size:8.5px;fill:var(--text-faint);}
+  .node-dot{fill:var(--cyan);}
+  .pulse-dot{fill:var(--amber);}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:64px 0;border-top:1px dashed var(--line);}
+  .section-head{display:flex;align-items:baseline;gap:14px;margin-bottom:40px;justify-content:space-between;}
+  .section-head-left{display:flex;align-items:baseline;gap:14px;}
+  .section-tag{font-family:var(--font-mono);font-size:11.5px;color:var(--amber);}
+  .section-title{font-family:var(--font-display);font-size:26px;font-weight:600;}
+  .section-sheet{font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint);}
+
+  /* ---------- STATS ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  @media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr);}}
+  .stat{background:var(--surface);padding:24px 20px;position:relative;}
+  .stat-num{font-family:var(--font-display);font-size:32px;font-weight:700;color:var(--amber);}
+  .stat-label{font-family:var(--font-mono);font-size:11px;color:var(--text-dim);margin-top:6px;}
+
+  /* ---------- EXPERIENCE ---------- */
+  .exp-card{background:var(--surface);border:1px solid var(--line);padding:30px;}
+  .exp-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:4px;}
+  .exp-role{font-family:var(--font-display);font-size:19px;font-weight:600;}
+  .exp-period{font-family:var(--font-mono);font-size:11.5px;color:var(--cyan);border:1px solid var(--line);padding:4px 10px;}
+  .exp-org{color:var(--text-dim);font-size:13.5px;margin-bottom:20px;}
+  .exp-list{list-style:none;display:grid;gap:11px;}
+  .exp-list li{display:flex;gap:12px;font-size:14px;color:var(--text);}
+  .exp-list li::before{content:"→";color:var(--amber);font-family:var(--font-mono);flex-shrink:0;}
+
+  /* ---------- PROJECTS ---------- */
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media (max-width:860px){.projects{grid-template-columns:1fr;}}
+  .proj-card{
+    background:var(--surface);border:1px solid var(--line);padding:24px;
+    display:flex;flex-direction:column;gap:14px;transition:transform .2s, border-color .2s;
+  }
+  .proj-card:hover{transform:translateY(-3px);border-color:var(--amber-dim);}
+  .proj-index{font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint);display:flex;justify-content:space-between;}
+  .proj-index .status{color:var(--cyan);}
+  .proj-title{font-family:var(--font-display);font-size:17px;font-weight:600;}
+  .proj-desc{font-size:13px;color:var(--text-dim);flex-grow:1;}
+  .proj-tags{display:flex;flex-wrap:wrap;gap:6px;}
+  .tag{font-family:var(--font-mono);font-size:10px;color:var(--text-dim);border:1px solid var(--line);padding:3px 8px;}
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  @media (max-width:720px){.skills-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:480px){.skills-grid{grid-template-columns:1fr;}}
+  .skill-group h3{
+    font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--amber);margin-bottom:12px;display:flex;align-items:center;gap:8px;
+  }
+  .skill-group h3::before{content:"";width:14px;height:1px;background:var(--amber);}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:8px;}
+
+  /* ---------- EDU ---------- */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:44px;}
+  @media (max-width:720px){.two-col{grid-template-columns:1fr;}}
+  .edu-item{margin-bottom:18px;padding-bottom:18px;border-bottom:1px dashed var(--line);}
+  .edu-item:last-child{border-bottom:none;}
+  .edu-degree{font-weight:600;font-size:14.5px;}
+  .edu-meta{font-family:var(--font-mono);font-size:11.5px;color:var(--text-dim);margin-top:4px;}
+  .cert-list{list-style:none;display:grid;gap:11px;}
+  .cert-list li{font-size:13.5px;display:flex;gap:10px;align-items:baseline;}
+  .cert-list li::before{content:"◆";color:var(--cyan);font-size:8px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:60px 0 44px;text-align:center;}
+  footer .foot-title{font-family:var(--font-display);font-size:28px;font-weight:600;margin-bottom:14px;}
+  footer .foot-sub{color:var(--text-dim);margin-bottom:28px;}
+  footer .hero-links{justify-content:center;}
+  footer .copyright{margin-top:54px;font-family:var(--font-mono);font-size:10.5px;color:var(--text-faint);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-brand"><b>&gt;</b> boorchu_ganesh.schema</div>
+    <div class="nav-links">
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#education">education</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="sheet-tag">
+      <span>DWG NO. GB—2026—FS <span class="hl">·</span> PORTFOLIO</span>
+      <span>SCALE <span class="hl">NTS</span> &nbsp;|&nbsp; REV <span class="hl">2026.07</span></span>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <div class="photo-block">
+          <div class="photo-frame frame">
+            <img src="profile.png" alt="Ganesh Boorchu">
+          </div>
+          <div class="photo-meta">
+            <div class="id-line">ID: GB—01</div>
+            <div>Ganesh Boorchu</div>
+            <div>Full Stack Engineer</div>
+          </div>
+        </div>
+        <div class="terminal-line" id="termline">&nbsp;<span class="caret"></span></div>
+        <div class="eyebrow">Full Stack Software Engineer</div>
+        <h1>Designs the data model. <em>Ships the whole stack.</em></h1>
+        <p class="hero-sub">Ganesh Boorchu builds enterprise ERP platforms end to end — schema, APIs, auth, and the interface on top — with React, Next.js, NestJS, Prisma and MySQL. Based in Bengaluru, India.</p>
+        <div class="hero-links">
+          <a class="pill" href="mailto:ganeshboorchu@gmail.com">✉ ganeshboorchu@gmail.com</a>
+          <a class="pill" href="https://linkedin.com/in/ganesh-boorchu-390162292" target="_blank" rel="noopener">in/ganesh-boorchu</a>
+          <a class="pill" href="https://github.com/boorchuganesh" target="_blank" rel="noopener">⌥ github.com/boorchuganesh</a>
+          <span class="pill">📍 Bengaluru, Karnataka</span>
+        </div>
+      </div>
+
+      <div class="schema-wrap frame">
+        <svg class="schema" viewBox="0 0 640 340" xmlns="http://www.w3.org/2000/svg" aria-label="Diagram of interconnected ERP modules">
+          <!-- edges -->
+          <path id="e1" class="edge" d="M130,70 L260,40"/>
+          <path id="e2" class="edge" d="M130,80 L260,130"/>
+          <path id="e3" class="edge" d="M130,220 L440,270"/>
+          <path id="e4" class="edge" d="M310,50 L310,130"/>
+          <path id="e5" class="edge" d="M310,140 L310,220"/>
+          <path id="e6" class="edge" d="M360,230 L470,160"/>
+          <path id="e7" class="edge" d="M360,240 L440,300"/>
+          <path id="e8" class="edge" d="M520,155 L520,270"/>
+          <path id="e9" class="edge" d="M520,280 L580,220"/>
+
+          <!-- nodes -->
+          <g>
+            <rect class="node-rect" x="30" y="52" width="100" height="36" rx="2"/>
+            <circle class="node-dot" cx="40" cy="60" r="2.5"/>
+            <text class="node-label" x="44" y="66">company</text>
+            <text class="node-sub" x="44" y="78">6 fields</text>
+          </g>
+          <g>
+            <rect class="node-rect" x="30" y="202" width="100" height="36" rx="2"/>
+            <circle class="node-dot" cx="40" cy="210" r="2.5"/>
+            <text class="node-label" x="44" y="216">customer</text>
+            <text class="node-sub" x="44" y="228">5 fields</text>
+          </g>
+          <g>
+            <rect class="node-rect" x="260" y="14" width="100" height="36" rx="2"/>
+            <circle class="node-dot" cx="270" cy="22" r="2.5"/>
+            <text class="node-label" x="274" y="28">vehicle</text>
+            <text class="node-sub" x="274" y="40">8 fields</text>
+          </g>
+          <g>
+            <rect class="node-rect" x="260" y="104" width="100" height="36" rx="2"/>
+            <circle class="node-dot" cx="270" cy="112" r="2.5"/>
+            <text class="node-label" x="274" y="118">driver</text>
+            <text class="node-sub" x="274" y="130">7 fields</text>
+          </g>
+          <g>
+            <rect class="node-rect" x="260" y="204" width="100" height="36" rx="2"/>
+            <circle class="node-dot" cx="270" cy="212" r="2.5"/>
+            <text class="node-label" x="274" y="218">dispatch</text>
+            <text class="node-sub" x="274" y="230">9 fields</text>
+          </g>
+          <g>
+            <rect class="node-rect" x="260" y="282" width="100" height="36" rx="2"/>
+            <circle class="node-dot" cx="270" cy="290" r="2.5"/>
+            <text class="node-label" x="274" y="296">expense</text>
+            <text class="node-sub" x="274" y="308">6 fields</text>
+          </g>
+          <g>
+            <rect class="node-rect" x="470" y="134" width="100" height="36" rx="2"/>
+            <circle class="node-dot" cx="480" cy="142" r="2.5"/>
+            <text class="node-label" x="484" y="148">trip</text>
+            <text class="node-sub" x="484" y="160">10 fields</text>
+          </g>
+          <g>
+            <rect class="node-rect" x="440" y="252" width="100" height="36" rx="2"/>
+            <circle class="node-dot" cx="450" cy="260" r="2.5"/>
+            <text class="node-label" x="454" y="266">invoice</text>
+            <text class="node-sub" x="454" y="278">11 fields</text>
+          </g>
+          <g>
+            <rect class="node-rect" x="580" y="192" width="50" height="36" rx="2"/>
+            <circle class="node-dot" cx="590" cy="200" r="2.5"/>
+            <text class="node-label" x="588" y="214" style="font-size:9.5px;">receipt</text>
+          </g>
+
+          <!-- data pulses -->
+          <circle r="2.6" class="pulse-dot"><animateMotion dur="2.6s" begin="0s" repeatCount="indefinite"><mpath href="#e1"/></animateMotion></circle>
+          <circle r="2.6" class="pulse-dot"><animateMotion dur="3.1s" begin="0.4s" repeatCount="indefinite"><mpath href="#e2"/></animateMotion></circle>
+          <circle r="2.6" class="pulse-dot"><animateMotion dur="3.4s" begin="0.9s" repeatCount="indefinite"><mpath href="#e5"/></animateMotion></circle>
+          <circle r="2.6" class="pulse-dot"><animateMotion dur="2.8s" begin="1.3s" repeatCount="indefinite"><mpath href="#e6"/></animateMotion></circle>
+          <circle r="2.6" class="pulse-dot"><animateMotion dur="3s" begin="0.6s" repeatCount="indefinite"><mpath href="#e8"/></animateMotion></circle>
+          <circle r="2.6" class="pulse-dot"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#e3"/></animateMotion></circle>
+        </svg>
+        <div class="schema-caption">FIG. 01 — FLEET ERP MODULE RELATIONSHIPS</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head-left"><span class="section-tag">01</span><span class="section-title">Summary</span></div>
+      <span class="section-sheet">SHEET 01/06</span>
+    </div>
+    <p style="max-width:700px;font-size:15.5px;color:var(--text-dim);">
+      Full stack engineer with professional experience building enterprise-grade ERP applications using React.js, Next.js, NestJS, Node.js, TypeScript, Prisma ORM and MySQL. Comfortable owning a feature end to end — secure REST APIs, JWT authentication, role-based access control, workflow automation, invoicing and reporting, through to the responsive interface a user actually clicks through. Also builds AI-assisted application features on top of OpenAI APIs.
+    </p>
+    <div class="stats" style="margin-top:40px;">
+      <div class="stat frame"><div class="stat-num">40+</div><div class="stat-label">Production REST APIs shipped</div></div>
+      <div class="stat frame"><div class="stat-num">15+</div><div class="stat-label">Interconnected ERP modules</div></div>
+      <div class="stat frame"><div class="stat-num">3</div><div class="stat-label">Full platforms delivered</div></div>
+      <div class="stat frame"><div class="stat-num">1.5yr</div><div class="stat-label">Professional engineering</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head-left"><span class="section-tag">02</span><span class="section-title">Experience</span></div>
+      <span class="section-sheet">SHEET 02/06</span>
+    </div>
+    <div class="exp-card frame">
+      <div class="exp-top">
+        <div class="exp-role">Full Stack Software Engineer</div>
+        <div class="exp-period">FEB 2025 — PRESENT</div>
+      </div>
+      <div class="exp-org">33Kuber Advisory India LLP</div>
+      <ul class="exp-list">
+        <li>Designed and developed an enterprise Fleet Management ERP covering logistics, dispatch, trip management, invoicing, receipts, expenses, reporting and workflow automation.</li>
+        <li>Built 40+ production-ready REST APIs using NestJS and Prisma ORM with modular architecture.</li>
+        <li>Implemented JWT authentication and Role-Based Access Control (RBAC) for secure multi-user access.</li>
+        <li>Shipped modules including Company, Customer, Supplier, Vehicle, Driver, Dispatch, Trip, Invoice, Receipt, Expense, Advance Management and User Management.</li>
+        <li>Built GST-compliant invoicing with Reverse Charge Mechanism (RCM), PDF generation and print-ready transport documents.</li>
+        <li>Optimized Prisma queries and reusable frontend/backend components for maintainability and performance.</li>
+        <li>Developed a Lawyer Case Management platform covering case lifecycle, hearings, billing, receipts, notifications and document management.</li>
+        <li>Built a Driver Recruitment Portal with recruiter dashboard, KYC verification, job posting and application tracking.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head-left"><span class="section-tag">03</span><span class="section-title">Key Projects</span></div>
+      <span class="section-sheet">SHEET 03/06</span>
+    </div>
+    <div class="projects">
+      <div class="proj-card frame">
+        <div class="proj-index"><span>TBL_01</span><span class="status">● 200 OK</span></div>
+        <div class="proj-title">Fleet Management ERP</div>
+        <div class="proj-desc">15+ interconnected business modules covering dispatch, trip settlement, GST billing, expenses, invoicing, reports, notifications and PDF generation for a logistics operation.</div>
+        <div class="proj-tags"><span class="tag">NestJS</span><span class="tag">Prisma</span><span class="tag">Next.js</span><span class="tag">MySQL</span></div>
+      </div>
+      <div class="proj-card frame">
+        <div class="proj-index"><span>TBL_02</span><span class="status">● 200 OK</span></div>
+        <div class="proj-title">Lawyer Case Management</div>
+        <div class="proj-desc">Case lifecycle management with hearings, billing, receipts, document workflows, dashboards and notifications for a legal practice.</div>
+        <div class="proj-tags"><span class="tag">React</span><span class="tag">NestJS</span><span class="tag">RBAC</span></div>
+      </div>
+      <div class="proj-card frame">
+        <div class="proj-index"><span>TBL_03</span><span class="status">● 200 OK</span></div>
+        <div class="proj-title">Driver Recruitment Platform</div>
+        <div class="proj-desc">Recruiter and driver dashboards with KYC verification, role-based access and full application lifecycle tracking.</div>
+        <div class="proj-tags"><span class="tag">React</span><span class="tag">JWT Auth</span><span class="tag">MySQL</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head-left"><span class="section-tag">04</span><span class="section-title">Technical Skills</span></div>
+      <span class="section-sheet">SHEET 04/06</span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Languages</h3>
+        <div class="skill-tags"><span class="tag">JavaScript (ES6+)</span><span class="tag">TypeScript</span><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">HTML5</span><span class="tag">CSS3</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Frontend</h3>
+        <div class="skill-tags"><span class="tag">React.js</span><span class="tag">Next.js</span><span class="tag">Tailwind CSS</span><span class="tag">ShadCN UI</span><span class="tag">React Hook Form</span><span class="tag">Zod</span><span class="tag">Jotai</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Backend</h3>
+        <div class="skill-tags"><span class="tag">NestJS</span><span class="tag">Node.js</span><span class="tag">REST APIs</span><span class="tag">JWT Auth</span><span class="tag">RBAC</span><span class="tag">Prisma ORM</span><span class="tag">Cron Jobs</span><span class="tag">Email Services</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Database</h3>
+        <div class="skill-tags"><span class="tag">MySQL</span><span class="tag">Prisma ORM</span><span class="tag">Query Optimization</span><span class="tag">Transactions</span><span class="tag">Views</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>AI</h3>
+        <div class="skill-tags"><span class="tag">OpenAI APIs</span><span class="tag">Prompt Engineering</span><span class="tag">Generative AI Integration</span><span class="tag">Workflow Automation</span><span class="tag">LLM Integration</span></div>
+      </div>
+      <div class="skill-group">
+        <h3>Tools</h3>
+        <div class="skill-tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Postman</span><span class="tag">VS Code</span><span class="tag">npm</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head-left"><span class="section-tag">05</span><span class="section-title">Education &amp; Certifications</span></div>
+      <span class="section-sheet">SHEET 05/06</span>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="edu-item">
+          <div class="edu-degree">Bachelor of Technology — Electronics &amp; Communication Engineering</div>
+  
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">Intermediate (MPC)</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-degree">High School (SSC)</div>
+        </div>
+      </div>
+      <div>
+        <ul class="cert-list">
+          <li>Python Full Stack Development</li>
+          <li>AI/ML &amp; Data Science Virtual Internship</li>
+          <li>Python (Basics)</li>
+          <li>Software Engineering Certification</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="section-sheet" style="text-align:center;margin-bottom:22px;">SHEET 06/06 — END OF DOCUMENT</div>
+    <div class="foot-title">Let's build the next module.</div>
+    <div class="foot-sub">Open to full stack and backend-focused roles.</div>
+    <div class="hero-links">
+      <a class="pill" href="mailto:ganeshboorchu@gmail.com">✉ ganeshboorchu@gmail.com</a>
+      <a class="pill" href="https://linkedin.com/in/ganesh-boorchu-390162292" target="_blank" rel="noopener">in/ganesh-boorchu</a>
+      <a class="pill" href="https://github.com/boorchuganesh" target="_blank" rel="noopener">⌥ github.com/boorchuganesh</a>
+    </div>
+    <div class="copyright">© 2026 Ganesh Boorchu — schema drawn by hand, stack shipped in production.</div>
+  </div>
+</footer>
+
+<script>
+  const line = document.getElementById('termline');
+  const text = '$ curl -s /api/engineer/ganesh-boorchu | jq .status';
+  let i = 0;
+  function type(){
+    if(i <= text.length){
+      line.innerHTML = text.slice(0,i) + '<span class="caret"></span>';
+      i++;
+      setTimeout(type, 22);
+    }
+  }
+  type();
+</script>
+
+</body>
+</html>
